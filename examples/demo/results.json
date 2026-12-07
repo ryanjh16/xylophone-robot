@@ -1,0 +1,39 @@
+{
+  "evidence": "Synthetic camera images and geometric motion only",
+  "placements": [
+    {
+      "index": 1,
+      "angle_deg": 0,
+      "offset_mm": [
+        0,
+        0
+      ],
+      "notes": 8,
+      "max_center_error_mm": 0.262
+    },
+    {
+      "index": 2,
+      "angle_deg": 7,
+      "offset_mm": [
+        5,
+        -4
+      ],
+      "notes": 8,
+      "max_center_error_mm": 0.235
+    },
+    {
+      "index": 3,
+      "angle_deg": -8,
+      "offset_mm": [
+        -6,
+        3
+      ],
+      "notes": 8,
+      "max_center_error_mm": 0.285
+    }
+  ],
+  "note_events": 17,
+  "frames": 311,
+  "planned_bpm": 90.0,
+  "trajectory_ms": 22465
+}

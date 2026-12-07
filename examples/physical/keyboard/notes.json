@@ -1,0 +1,223 @@
+{
+  "color_order": [
+    "purple",
+    "dark blue",
+    "light blue",
+    "green",
+    "yellow",
+    "orange",
+    "red",
+    "dark red"
+  ],
+  "source_run": "20261206T195254Z",
+  "notes": {
+    "purple": {
+      "color": "purple",
+      "frames": [
+        [
+          0,
+          1174,
+          1184,
+          404
+        ],
+        [
+          95,
+          1174,
+          1121,
+          400
+        ],
+        [
+          95,
+          1174,
+          1184,
+          404
+        ]
+      ],
+      "controller_status": "completed",
+      "observation": "Operator heard this bar in the 60 BPM scale.",
+      "hover_image": "purple.jpg"
+    },
+    "dark blue": {
+      "color": "dark blue",
+      "frames": [
+        [
+          0,
+          1249,
+          1184,
+          404
+        ],
+        [
+          95,
+          1249,
+          1121,
+          400
+        ],
+        [
+          95,
+          1249,
+          1184,
+          404
+        ]
+      ],
+      "controller_status": "completed",
+      "observation": "Operator heard this bar in the 60 BPM scale.",
+      "hover_image": "dark-blue.jpg"
+    },
+    "light blue": {
+      "color": "light blue",
+      "frames": [
+        [
+          0,
+          1340,
+          1184,
+          404
+        ],
+        [
+          95,
+          1340,
+          1121,
+          400
+        ],
+        [
+          95,
+          1340,
+          1184,
+          404
+        ]
+      ],
+      "controller_status": "completed",
+      "observation": "Operator heard this bar in the 60 BPM scale.",
+      "hover_image": "light-blue.jpg"
+    },
+    "green": {
+      "color": "green",
+      "frames": [
+        [
+          0,
+          1422,
+          1184,
+          404
+        ],
+        [
+          95,
+          1422,
+          1121,
+          400
+        ],
+        [
+          95,
+          1422,
+          1184,
+          404
+        ]
+      ],
+      "controller_status": "completed",
+      "observation": "Operator heard this bar in the 60 BPM scale.",
+      "hover_image": "green.jpg"
+    },
+    "yellow": {
+      "color": "yellow",
+      "frames": [
+        [
+          0,
+          1491,
+          1184,
+          404
+        ],
+        [
+          95,
+          1491,
+          1121,
+          400
+        ],
+        [
+          95,
+          1491,
+          1184,
+          404
+        ]
+      ],
+      "controller_status": "completed",
+      "observation": "Operator heard this bar in the 60 BPM scale.",
+      "hover_image": "yellow.jpg"
+    },
+    "orange": {
+      "color": "orange",
+      "frames": [
+        [
+          0,
+          1560,
+          1184,
+          404
+        ],
+        [
+          95,
+          1560,
+          1121,
+          400
+        ],
+        [
+          95,
+          1560,
+          1184,
+          404
+        ]
+      ],
+      "controller_status": "completed",
+      "observation": "Operator heard this bar in the 60 BPM scale.",
+      "hover_image": "orange.jpg"
+    },
+    "red": {
+      "color": "red",
+      "frames": [
+        [
+          0,
+          1638,
+          1184,
+          404
+        ],
+        [
+          95,
+          1638,
+          1121,
+          400
+        ],
+        [
+          95,
+          1638,
+          1184,
+          404
+        ]
+      ],
+      "controller_status": "completed",
+      "observation": "Operator heard this bar in the 60 BPM scale.",
+      "hover_image": "red.jpg"
+    },
+    "dark red": {
+      "color": "dark red",
+      "frames": [
+        [
+          0,
+          1738,
+          1162,
+          452
+        ],
+        [
+          95,
+          1738,
+          1099,
+          448
+        ],
+        [
+          95,
+          1738,
+          1162,
+          452
+        ]
+      ],
+      "controller_status": "completed",
+      "observation": "Operator heard one clear ringing note.",
+      "hover_image": "dark-red.jpg"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "bar": "dark blue",
+  "frames": [
+    [
+      0,
+      1249,
+      1166,
+      404
+    ],
+    [
+      95,
+      1249,
+      1119,
+      400
+    ],
+    [
+      95,
+      1249,
+      1166,
+      404
+    ]
+  ],
+  "controller_status": "completed",
+  "observation": "Operator heard one clear note on dark blue.",
+  "edge_x": 221.0
+}

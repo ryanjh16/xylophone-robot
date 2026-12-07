@@ -1,0 +1,33 @@
+{
+  "bar": "light blue",
+  "channel_order": [
+    "base",
+    "shoulder",
+    "elbow"
+  ],
+  "units": "Each frame is [duration from preceding frame in ms, base us, shoulder us, elbow us].",
+  "controller_status": "completed",
+  "frames": [
+    [
+      0,
+      1340,
+      1166,
+      404
+    ],
+    [
+      95,
+      1340,
+      1119,
+      400
+    ],
+    [
+      95,
+      1340,
+      1166,
+      404
+    ]
+  ],
+  "observation": "Operator confirmed one clear ringing note on light blue after sliding the instrument about half an inch away from robot. Exact center offset was not measured.",
+  "reference_image": "hover.jpg",
+  "source_run": "runs/live-guide/20261206T035209"
+}

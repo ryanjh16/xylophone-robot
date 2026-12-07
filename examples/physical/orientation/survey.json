@@ -1,0 +1,27 @@
+{
+  "stations": [
+    {
+      "pose": [
+        1267,
+        1224,
+        440
+      ],
+      "orientation": "unknown",
+      "image_order": []
+    },
+    {
+      "pose": [
+        1342,
+        1224,
+        440
+      ],
+      "orientation": "flipped",
+      "image_order": [
+        "yellow",
+        "orange",
+        "red"
+      ]
+    }
+  ],
+  "orientation": "flipped"
+}

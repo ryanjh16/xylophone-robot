@@ -1,0 +1,26 @@
+{
+  "color": "dark blue",
+  "frames": [
+    [
+      0,
+      1267,
+      1224,
+      440
+    ],
+    [
+      95,
+      1267,
+      1166,
+      440
+    ],
+    [
+      95,
+      1267,
+      1224,
+      440
+    ]
+  ],
+  "hover_image": "verified-hover.jpg",
+  "observation": "Operator confirmed the single tap worked with the bracket secured.",
+  "audio": "tap-1166.wav"
+}

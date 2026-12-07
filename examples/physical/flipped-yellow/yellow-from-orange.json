@@ -1,0 +1,28 @@
+{
+  "frames": [
+    [
+      0,
+      1415,
+      1224,
+      440
+    ],
+    [
+      95,
+      1415,
+      1166,
+      440
+    ],
+    [
+      95,
+      1415,
+      1224,
+      440
+    ]
+  ],
+  "color": "yellow",
+  "orientation": "flipped",
+  "hover_image": "pair-yellow-hover.jpg",
+  "source_run": "20261206T204148Z",
+  "approach": "From orange at 60 BPM",
+  "observation": "Operator confirmed yellow rang in the orange-to-yellow pair."
+}

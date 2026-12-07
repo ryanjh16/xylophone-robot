@@ -1,0 +1,44 @@
+# Physical run record
+
+The calibration JSON and close-up camera images accompany the code. Links to original bench audio and raw run logs refer to the local course workspace. For the six synthesized song previews, open [the rehearsal set](../presentation-preview/listen.html).
+
+The final flipped scale played dark red, red, orange, yellow, green, light blue, dark blue and purple at 48 BPM. The first pass fell short of both reds. Extra reach and a lower stroke fixed light red. Dark red also needed a trim toward its neighbor and a firmer downstroke. Orange through purple needed lower strokes after the red-end transition. Once all eight rang, the team moved those six strike positions slightly toward the base, and the operator confirmed centered strikes and clear notes across the row. [Final recording](flipped-scale/center-trim-pass.wav) · [Timed commands and all eight poses](flipped-scale/center-trim-pass.json) · [Replay instructions](../../START-HERE.html#flipped-scale)
+
+On the flipped xylophone, the operator heard one clear yellow note after a small trim toward orange, then heard both notes ring one beat apart and described the sideways motion as smooth. The pair runs at 60 BPM. Shoulder A moves from 1224 to 1166 µs and back in 95 ms each way. Elbow B holds at 440 µs. The isolated yellow stroke approached from the green side at base 1401 µs. Approaching from orange at playing speed required base 1415 µs to reproduce the centered view. The camera tracked the yellow–orange boundary below the yellow head. The smoothed base move and 125 ms pause after rebound follow the project's trajectory-planning method (course textbook §8.2, pp. 181–182). [Isolated yellow strike](flipped-yellow/yellow-01.json) · [Physical two-note trajectory](flipped-yellow/pair-60.json) · [Listen to the pair](flipped-yellow/pair-60.wav)
+
+On the flipped instrument the elbow camera saw yellow, orange and red at a raised survey pose. Movement of the orange edge between two camera views guided the base toward its target. The operator confirmed centering between the rails, then heard one clear ring. The base held 1325 µs and elbow B held 440 µs throughout the stroke. Shoulder A moved from 1224 to 1166 µs in 95 ms, then returned in 95 ms. The arm parked at its raised survey start. Replay this single note using `ORANGE`. [Recorded stroke and route](flipped-orange/orange-01.json) · [Recording](flipped-orange/orange-01.wav) · [Elbow camera at hover](flipped-orange/orange-hover.jpg)
+
+The powered hover survey also recognized the flipped xylophone. Its first view at base 1267 µs was inconclusive. The base moved to 1342 µs with shoulder and elbow held at 1224 and 440 µs, read yellow, orange and red, and returned to the raised start. [Two-station survey record](orientation/survey.json)
+
+The elbow camera recognized the original instrument placement from green, light blue and dark blue in image order. With the instrument physically turned 180° in its footprint it recognized green, yellow and orange in the opposite scale direction. Each reading required consistent observations in three live frames. This check uses the painted bars and white rail described in the setup guide. It can run with external servo power off. The thresholding method follows the supplied Lecture 17, slide 2. [Original camera view](orientation/original.jpg) · [Flipped camera view](orientation/flipped.jpg) · [Replay the orientation check](../../START-HERE.html#orientation)
+
+The operator heard all eight colors ring on the 15-strike scale at a commanded 60 BPM. The dark-red stroke uses a longer reach and a small outward base adjustment to clear the white rail. On the subsequent 17-strike Hot Cross Buns take, the controller used a 95 ms downstroke, immediate 95 ms return and a 125 ms pause before lateral travel. The song was audible and the operator still saw some shaking. The scale recording predates this last timing change. [Replay instructions](../../START-HERE.html#keyboard) · [Taught poses and reference image names](keyboard/notes.json) · [Scale take](../../runs/keyboard/20261206T195254Z/scale-smooth-60.json) · [Song take](../../runs/keyboard/20261206T195254Z/song-60.json) · [Listen to the song](../../runs/keyboard/20261206T195254Z/song-60.wav)
+
+The side video and a base-only hover move both showed sideways oscillation. With servo power off, the operator identified a rocking bracket and secured it. During the next three-note preflight the camera stopped the arm over dark blue. The operator confirmed the original hover touched the lower end of the bar under power. Raising shoulder A, extending elbow B and adjusting the base toward light blue produced a new dark-blue strike that the operator confirmed worked. Replay that stroke with `DARK`. The other seven colors await a post-repair check. [Post-repair stroke](secured-bracket/dark-blue.json) · [Raised view](secured-bracket/verified-hover.jpg) · [Tap recording](secured-bracket/tap-1166.wav)
+
+During a post-repair 600 ms base travel at the new hover, the elbow camera still saw the view reverse direction after the command ended. About 0.4 seconds after the end of the command, the horizontal image displacement was within two pixels of its final position in the 640-pixel-wide samples. The arm posture differed between the two sessions, so they do not isolate the effect of the bracket repair. Spong, Hutchinson and Vidyasagar discuss acceleration changes in §8.2, pp. 181–182, and joint drive compliance in §10.5, pp. 248–251 of the supplied textbook. [Raised travel and camera samples](../../runs/bracket-retest/20261206T201724Z/raised-return.json)
+
+The assembled arm tapped light blue and the operator confirmed one clear ringing note. The Mega completed a 95 ms downstroke and a 95 ms return. The base held its heading during the stroke. The shoulder and elbow drove the mallet. [Stroke settings](light-blue/note.json) · [Elbow-camera view before the tap](light-blue/hover.jpg)
+
+A second physical run replayed the same three frames. The Mega reported completion and the operator recorded “HEARD THE NOTE PLAY.” [Replay log](../../runs/camera-note/20261206T040339342918Z/result.json)
+
+The elbow camera subsequently guided the mallet from light blue to dark blue in five base adjustments. The operator heard a clear dark-blue note, then heard both notes ring on a second take with one second between programmed attacks. The tested base headings were 1340 µs on light blue and 1249 µs on dark blue. [Dark-blue tap](blue-pair/tap-01.json) · [Two-note take](blue-pair/pair.json) · [Dark-blue hover](blue-pair/dark-hover.jpg)
+
+1. Start with the first-strike sequence in [the bench guide](../../BENCH.md). Save each take in a new directory under `runs/` and keep original recordings under `bench/`. Write down the note, the measured center and bar height in the base frame, the unloaded brake gap, the free strip length and the loaded down/up times.
+2. During a physical `tap` or `play`, the host writes `execution.json`. Status `controller_completed` means the Mega acknowledged the complete trajectory. The `hover_only` flag identifies a hover rehearsal. Status `planned` identifies a host-only dry run. Status `incomplete` means the host did not record successful completion. The SHA-256 digest in a completed or planned record identifies the corresponding `trajectory.json`.
+3. For one isolated note, keep a side view that shows the instant of contact and the head lifting clear. Count clean single contacts out of ten for each of the low, middle and high test bars. Run `xylo ring` on the same bar's hand-tap and robot-tap WAVs at the same gain and microphone position. Record the number of usable matched taps, hand and robot decay times, and their ratio. The motion CSV contains commanded angles and pulses. Film and audio establish what the mallet actually did.
+4. For a full real take, copy the measured rig, annotated scan, trajectory, joint commands, intended onsets, controller completion record and audio-analysis report into a take subdirectory here. Include an audio recording made by the team or a stable link to its recording. Record requested and fitted BPM, pitch accuracy, the fraction of intended notes within ±50 ms after first-note alignment, and missed or extra attacks.
+5. Update the presentation's physical-results slide and both public listings with the take the team demonstrated.
+
+| Observation | Measured value to enter |
+| --- | --- |
+| Take ID, song and three active joints | |
+| Bar note, measured XY and top Z, mm | |
+| Free strip length and unloaded gap, mm | |
+| Clean single strikes / attempts, by bar | |
+| Matched hand / robot taps and median 20 dB decay times | |
+| Robot / hand decay ratio, by bar | |
+| Requested / measured BPM and number of complete takes | |
+| Correct pitches / notes and onsets within ±50 ms / notes | |
+| Missed and extra audible strikes | |
+| Actual maximum bar-center error over three instrument placements | |

@@ -1,0 +1,200 @@
+{
+  "rig_id": "example",
+  "hardware_calibrated": false,
+  "pca9685": {"address": 64, "oscillator_khz": 25000},
+  "arm": {
+    "shoulder_z_mm": 68,
+    "shoulder_radial_mm": 0,
+    "upper_mm": 110,
+    "forearm_mm": 82,
+    "tool_forward_mm": 38,
+    "tool_up_mm": 0,
+    "head_radius_mm": 5,
+    "elbow_branch": -1,
+    "park_mm": [
+      88,
+      0,
+      112
+    ]
+  },
+  "servos": [
+    {
+      "name": "base",
+      "channel": 0,
+      "limits_deg": [
+        -75,
+        75
+      ],
+      "reference_deg": 0,
+      "reference_us": 1500,
+      "us_per_deg": 9.3,
+      "limits_us": [
+        700,
+        2300
+      ],
+      "max_deg_s": 190
+    },
+    {
+      "name": "shoulder",
+      "channel": 1,
+      "limits_deg": [
+        -10,
+        105
+      ],
+      "reference_deg": 45,
+      "reference_us": 1500,
+      "us_per_deg": -8.8,
+      "limits_us": [
+        750,
+        2300
+      ],
+      "max_deg_s": 170
+    },
+    {
+      "name": "elbow",
+      "channel": 2,
+      "limits_deg": [
+        -145,
+        -18
+      ],
+      "reference_deg": -80,
+      "reference_us": 1500,
+      "us_per_deg": 9,
+      "limits_us": [
+        750,
+        2250
+      ],
+      "max_deg_s": 185
+    }
+  ],
+  "camera": {
+    "plane_z_mm": 49,
+    "reference_xy_mm": [
+      [
+        93,
+        -129
+      ],
+      [
+        93,
+        129
+      ],
+      [
+        244,
+        129
+      ],
+      [
+        244,
+        -129
+      ],
+      [
+        225,
+        55
+      ]
+    ],
+    "check_tolerance_mm": 3,
+    "plane_tolerance_mm": 2,
+    "low_marker_id": 23,
+    "mode": "bars",
+    "hsv_low": [
+      0,
+      75,
+      48
+    ],
+    "hsv_high": [
+      179,
+      255,
+      255
+    ],
+    "short_side_mm": [
+      8,
+      24
+    ],
+    "long_side_mm": [
+      29,
+      100
+    ],
+    "pitch_mm": [
+      12,
+      35
+    ],
+    "row_error_mm": 8
+  },
+  "bars": [
+    {
+      "note": "C5",
+      "z_mm": 49,
+      "mark_offset_mm": [
+        0,
+        0
+      ]
+    },
+    {
+      "note": "D5",
+      "z_mm": 49,
+      "mark_offset_mm": [
+        0,
+        0
+      ]
+    },
+    {
+      "note": "E5",
+      "z_mm": 49,
+      "mark_offset_mm": [
+        0,
+        0
+      ]
+    },
+    {
+      "note": "F5",
+      "z_mm": 49,
+      "mark_offset_mm": [
+        0,
+        0
+      ]
+    },
+    {
+      "note": "G5",
+      "z_mm": 49,
+      "mark_offset_mm": [
+        0,
+        0
+      ]
+    },
+    {
+      "note": "A5",
+      "z_mm": 49,
+      "mark_offset_mm": [
+        0,
+        0
+      ]
+    },
+    {
+      "note": "B5",
+      "z_mm": 49,
+      "mark_offset_mm": [
+        0,
+        0
+      ]
+    },
+    {
+      "note": "C6",
+      "z_mm": 49,
+      "mark_offset_mm": [
+        0,
+        0
+      ]
+    }
+  ],
+  "motion": {
+    "frame_top_z_mm": 54,
+    "clearance_mm": 12,
+    "brake_gap_mm": 2.5,
+    "down_ms": 150,
+    "up_ms": 135,
+    "impact_lag_ms": 140,
+    "settle_ms": 40,
+    "travel_mm_s": 300,
+    "sample_ms": 25,
+    "measured_cycle_ms": {"repeat": 0, "adjacent": 0, "leap": 0}
+  }
+}

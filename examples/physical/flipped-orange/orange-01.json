@@ -1,0 +1,52 @@
+{
+  "color": "orange",
+  "orientation": "flipped",
+  "frames": [
+    [
+      0,
+      1325,
+      1224,
+      440
+    ],
+    [
+      95,
+      1325,
+      1166,
+      440
+    ],
+    [
+      95,
+      1325,
+      1224,
+      440
+    ]
+  ],
+  "route": [
+    [
+      1267,
+      1224,
+      440
+    ],
+    [
+      1342,
+      1224,
+      440
+    ],
+    [
+      1360,
+      1224,
+      440
+    ],
+    [
+      1325,
+      1224,
+      440
+    ]
+  ],
+  "controller_status": "completed",
+  "observation": "Operator confirmed the head was centered over orange and heard one clear ring.",
+  "hover_image": "orange-hover.jpg",
+  "audio": "orange-01.wav",
+  "survey_index": 2,
+  "source_run": "20261206T203642Z"
+}

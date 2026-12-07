@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Xylophone rehearsal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ef;color:#20201e;font:18px/1.45 system-ui,sans-serif}main{max-width:860px;margin:5vh auto;padding:24px}h1{font:clamp(36px,7vw,64px)/1.03 Georgia,serif;margin:0 0 25px}label{display:block;font-size:.85rem;font-weight:650}select,button{font:inherit;border:1px solid #ada89e;border-radius:8px;background:white;padding:9px 13px;color:inherit}select{width:100%;margin:4px 0 14px}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #774910}#play{background:#8a241f;color:white;border-color:#8a241f;min-width:125px}.keys{display:flex;align-items:center;gap:6px;margin:24px 0;height:128px}.key{border-radius:10px;flex:1;border:2px solid transparent;opacity:.5;transition:opacity .08s}.key.on{opacity:1;outline:3px solid #242421;outline-offset:2px}#status{min-height:26px;font-variant-numeric:tabular-nums}a{color:#782423}p{margin:14px 0}progress{width:100%;accent-color:#8a241f}.row{display:flex;gap:16px}.row>label{flex:1}@media(max-width:550px){.row{display:block}.keys{gap:4px}}
+</style><main><h1>Xylophone rehearsal</h1>
+<div class="row"><label>Piece<select id="piece"></select></label><label>Playback timing<select id="timing"><option value="steady">Steady musical tempo</option><option value="flipped">Robot · flipped instrument</option><option value="original">Robot · original orientation</option></select></label></div>
+<button id="play">Play</button> <button id="stop">Stop</button><div class="keys" aria-hidden="true"></div><progress id="progress" value="0" max="1"></progress><p id="status">Ready.</p>
+<p>The preview synthesizes the eight bars in C major. The robot timing includes travel and rebound between strikes. The highlighted bar is the one you should hear.</p>
+<p>Compare with the university recordings. <a href="https://houstonalumni.com/wp-content/uploads/2016/09/fightAudio.mp3">Cougar Fight Song</a> · <a href="https://houstonalumni.com/wp-content/uploads/UH-Alma-Mater.mp3">UH Alma Mater</a></p></main>
+<script>
+const show=__SHOW__;
+const colors=['purple','dark blue','light blue','green','yellow','orange','red','dark red'];
+const paint=['#693b97','#2458b1','#179cb0','#4d9931','#ecbd21','#e57424','#d74442','#9b1832'];
+const frequencies=[523.25,587.33,659.25,698.46,783.99,880,987.77,1046.50];
+const $=id=>document.getElementById(id);
+const keys=paint.map((color,i)=>{const k=document.createElement('div');k.className='key';k.style.background=color;k.style.height=(98-6*i)+'%';document.querySelector('.keys').append(k);return k});
+for(const group of new Set(show.map(s=>s.group))){
+ const list=document.createElement('optgroup');list.label=group;
+ show.forEach((s,i)=>{if(s.group===group)list.append(new Option(s.title,String(i)))});
+ $('piece').append(list)
+}
+const requested=new URLSearchParams(location.search).get('piece');const found=show.findIndex(s=>s.id===requested);$('piece').value=String(found>=0?found:2);
+let ctx,master,start,events,end,idx,frame,generation=0;
+function halt(){generation++;cancelAnimationFrame(frame);if(master){master.disconnect();master=null}keys.forEach(k=>k.classList.remove('on'));$('progress').value=0;$('play').textContent='Play';$('status').textContent='Ready.'}
+function hit(t,d){const hz=frequencies[d];for(const [ratio,amp,decay] of [[1,.36,.46],[3.98,.13,.14],[7.7,.04,.045]]){const osc=ctx.createOscillator(),g=ctx.createGain();osc.frequency.value=hz*ratio;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+decay+.015);osc.connect(g);g.connect(master);osc.start(t);osc.stop(t+decay+.03);osc.onended=()=>{osc.disconnect();g.disconnect()}}}
+function update(){const t=ctx.currentTime-start;while(idx<events.length&&events[idx][0]<=t+.15){const [when,d]=events[idx++];hit(start+when,d)}let active=-1;for(let i=0;i<idx;i++){if(events[i][0]<=t)active=i}const d=active<0?-1:events[active][1];keys.forEach((k,i)=>k.classList.toggle('on',i===d&&t-events[active][0]<.36));$('progress').value=Math.max(0,t/end);$('status').textContent=show[+$('piece').value].title+' · '+(active<0?'Starting':('Strike '+(active+1)+' of '+events.length+' · '+colors[d]));if(t<end){frame=requestAnimationFrame(update)}else{halt();$('status').textContent='Finished.'}}
+$('play').onclick=async()=>{halt();const id=generation;ctx=ctx||new AudioContext();await ctx.resume();if(id!==generation)return;master=ctx.createGain();master.gain.value=.6;master.connect(ctx.destination);const s=show[+$('piece').value][$('timing').value];events=s.events;end=s.duration;start=ctx.currentTime+.1;idx=0;$('play').textContent='Restart';update()};
+$('stop').onclick=halt;$('piece').onchange=halt;$('timing').onchange=halt;
+</script></html>

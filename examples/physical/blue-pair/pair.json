@@ -1,0 +1,53 @@
+{
+  "bars": [
+    "light blue",
+    "dark blue"
+  ],
+  "commanded_bpm": 60,
+  "frames": [
+    [
+      0,
+      1340,
+      1166,
+      404
+    ],
+    [
+      95,
+      1340,
+      1119,
+      400
+    ],
+    [
+      95,
+      1340,
+      1166,
+      404
+    ],
+    [
+      600,
+      1249,
+      1166,
+      404
+    ],
+    [
+      210,
+      1249,
+      1166,
+      404
+    ],
+    [
+      95,
+      1249,
+      1119,
+      400
+    ],
+    [
+      95,
+      1249,
+      1166,
+      404
+    ]
+  ],
+  "controller_status": "completed",
+  "observation": "Operator confirmed both notes rang in sequence, one beat apart."
+}

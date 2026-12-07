@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="title desc">
+<title id="title">Spring-mounted xylophone mallet</title><desc id="desc">A cap grips a strip of PET against a base plate. A mallet is tied to the free end. During braking the unloaded head stays above the bar. The flexing head makes contact and lifts away.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#97582a"/></marker></defs>
+<rect width="960" height="280" fill="#faf9f5"/><path d="M474 24v229" stroke="#cdd6ce"/>
+<g font-family="Arial,sans-serif" fill="#223e37"><g font-size="21" font-weight="bold"><text x="25" y="34">Mallet holder in side view</text><text x="505" y="34">One strike at the braking position</text></g>
+<g stroke-linejoin="round"><path d="M38 158h112v24H38z" fill="#748882"/><rect x="70" y="139" width="64" height="15" rx="2" fill="#cc8544"/>
+<path d="M69 154h174v5H69z" fill="#359a85"/><path d="M206 150L354 147" stroke="#7b592d" stroke-width="6" stroke-linecap="round"/>
+<circle cx="367" cy="147" r="14" fill="#ca783b"/><path d="M218 147v14m12-14v14" stroke="#293e39" stroke-width="3"/>
+<path d="M112 136v50" stroke="#3f5351" stroke-width="4"/><path d="M104 137h16m-16 48h16" stroke="#3f5351" stroke-width="4"/></g>
+<g font-size="15"><text x="28" y="95">Printed cap</text><path d="M94 98l9 35" stroke="#65736c"/><text x="22" y="222">Printed base</text><path d="M83 202v-16" stroke="#65736c"/>
+<text x="143" y="224">PET strip</text><path d="M180 201v-40" stroke="#65736c"/><text x="228" y="98">Two ties</text><path d="M249 101l-22 42" stroke="#65736c"/><text x="324" y="224">Toy mallet</text><path d="M358 205l8-40" stroke="#65736c"/></g>
+<rect x="546" y="129" width="53" height="14" rx="2" fill="#748882"/><path d="M561 127H815" stroke="#6c7b75" stroke-width="3" stroke-dasharray="6 5"/><circle cx="829" cy="127" r="13" stroke="#6c7b75" stroke-dasharray="5 3" fill="none"/>
+<path d="M562 128q66 0 112 14l139 44" fill="none" stroke="#359a85" stroke-width="5"/><circle cx="826" cy="190" r="13" fill="#ca783b"/>
+<path d="M735 204h173v10H735z" fill="#47736a"/><path d="M874 182q18-20 6-41" fill="none" stroke="#97582a" stroke-width="2.5" marker-end="url(#arrow)"/>
+<g font-size="15"><text x="550" y="89">Unloaded head stops above the bar</text><path d="M791 93l26 22" stroke="#65736c"/><text x="514" y="228">The strip flexes through the gap.</text><text x="737" y="246">Bar top</text><path d="M762 229v-13" stroke="#65736c"/></g>
+<text x="26" y="262" font-size="12" fill="#5a6b66">Schematic side view. Deflection and clearances are exaggerated.</text></g></svg>

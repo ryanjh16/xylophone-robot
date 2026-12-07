@@ -1,0 +1,29 @@
+{
+  "controller_status": "completed",
+  "orientation": "flipped",
+  "frames": [
+    [
+      0,
+      1401,
+      1224,
+      440
+    ],
+    [
+      95,
+      1401,
+      1166,
+      440
+    ],
+    [
+      95,
+      1401,
+      1224,
+      440
+    ]
+  ],
+  "audio": "yellow-01.wav",
+  "color": "yellow",
+  "hover_image": "yellow-hover.jpg",
+  "source_run": "20261206T204148Z",
+  "observation": "Operator heard one clear ring on yellow after a slight base trim toward orange."
+}

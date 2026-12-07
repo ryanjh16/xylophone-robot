@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xylophone · Motion preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192e38;background:#f4f3ee;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:clamp(18px,4vw,48px)}
+h1{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.055em;line-height:1;margin:.15em 0}
+p{margin:.3em 0 1.35em;color:#42575c}h2{font-size:1rem;margin:0;padding:12px 16px;border-bottom:1px solid #d3dbd5}
+.plots{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}section{min-width:0;background:#fffefa;border:1px solid #d3dbd5;border-radius:12px;overflow:hidden}
+canvas{width:100%;height:auto;display:block}footer{margin-top:20px}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+button{padding:8px 18px;border:1px solid #25544d;background:#25544d;color:#fff;border-radius:7px;font:inherit;cursor:pointer}button+button{background:transparent;color:#25544d}
+button:focus-visible,input:focus-visible{outline:3px solid #c67533}label{display:inline-flex;gap:6px;align-items:center}.time{font-variant-numeric:tabular-nums;margin-left:auto}
+input[type=range]{width:100%;accent-color:#25544d;margin:18px 0 5px}.facts{display:flex;gap:22px;flex-wrap:wrap;color:#43585c;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.plots{grid-template-columns:1fr}.time{margin-left:0}main{padding:16px}}
+</style></head><body><main><h1>Xylophone motion preview</h1><p id="desc"></p>
+<div class="plots"><section><h2>Overhead · bar centers</h2><canvas id="top" width="650" height="420" aria-label="Arm position over the note centers"></canvas></section>
+<section><h2>Side · unloaded mallet</h2><canvas id="side" width="470" height="420" aria-label="Arm links, mallet height and bar plane"></canvas></section></div>
+<footer><div class="controls"><button id="play" type="button">Play</button><button id="reset" type="button">Reset</button><label><input type="checkbox" id="sound"> Synthesized notes</label><span class="time" id="time"></span></div>
+<input id="seek" aria-label="Playback position" type="range" min="0" value="0" step="10">
+<div class="facts"><span id="tempo"></span><span id="note"></span><span id="angles"></span></div></footer></main>
+<script id="data" type="application/json">__PLAN_DATA__</script><script>
+const data=JSON.parse(document.getElementById('data').textContent), p=data.plan, a=data.arm;
+const el=id=>document.getElementById(id), clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
+let time=0, playing=false, previous=0, origin=0, audio=null, lastTone=null;
+const stamps=[];let total=0;for(const f of p.frames){total+=f[0];stamps.push(total)}
+el('seek').max=total;el('tempo').textContent=p.bpm+' BPM · '+p.cues.length+' notes';
+el('desc').textContent=(data.synthetic?'Synthetic camera layout. ':'Calibrated target layout. ')+(p.hover_only?'Hover rehearsal. ':'Commanded joint motion. ')+'Mallet rebound and acoustic timing require bench measurements.';
+function degrees(t){
+ let low=0,high=stamps.length-1;while(low<high){const mid=(low+high)>>1;if(stamps[mid]<t)low=mid+1;else high=mid}
+ const i=low,j=Math.max(0,i-1),w=i===j?0:clamp((t-stamps[j])/(stamps[i]-stamps[j]),0,1);
+ return data.servos.map((s,k)=>{const pulse=p.frames[j][k+1]*(1-w)+p.frames[i][k+1]*w;return s.reference_deg+(pulse-s.reference_us)/s.us_per_deg});
+}
+function chain(q){const r=q.map(v=>v*Math.PI/180),az=r[0],sh=r[1],t=r[1]+r[2],h=a.shoulder_z_mm,b=a.shoulder_radial_mm;
+ let e=b+a.upper_mm*Math.cos(sh),ez=h+a.upper_mm*Math.sin(sh),w=e+a.forearm_mm*Math.cos(t),wz=ez+a.forearm_mm*Math.sin(t);
+ let tip=w+a.tool_forward_mm*Math.cos(t)-a.tool_up_mm*Math.sin(t),tz=wz+a.tool_forward_mm*Math.sin(t)+a.tool_up_mm*Math.cos(t);
+ return [[0,0],[b,h],[e,ez],[w,wz],[tip,tz]].map(([dist,z])=>({x:dist*Math.cos(az),y:dist*Math.sin(az),r:dist,z:z}));
+}
+const bars=Object.entries(data.targets), extent=Math.max(230,...bars.map(([,v])=>Math.hypot(v[0],v[1])+20)), zbar=bars[0][1][2];
+function line(ctx,A,B,col,width){ctx.beginPath();ctx.moveTo(...A);ctx.lineTo(...B);ctx.strokeStyle=col;ctx.lineWidth=width;ctx.lineCap='round';ctx.stroke()}
+function dot(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+function paint(id,pts,active){const canvas=el(id),c=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+ c.clearRect(0,0,W,H);c.fillStyle='#fffefa';c.fillRect(0,0,W,H);
+ const top=id==='top',k=top?Math.min((W-65)/(extent*1.12),(H-64)/extent):(W-60)/(extent*1.15);
+ const proj=(x,y,z)=>top?[W/2-y*k,H-30-x*k]:[30+x*k,H-52-z*k],joint=v=>proj(top?v.x:v.r,v.y,v.z);
+ c.strokeStyle='#e5eae3';c.lineWidth=1;
+ for(let s=0;s<=extent;s+=25){if(top){line(c,proj(s,-extent,0),proj(s,extent,0),'#e7ebe5',1);line(c,proj(0,s-125,0),proj(extent,s-125,0),'#e7ebe5',1)}
+ else{line(c,proj(s,0,0),proj(s,0,extent),'#e7ebe5',1);line(c,proj(0,0,s),proj(extent,0,s),'#e7ebe5',1)}}
+ if(top){for(const [name,v] of bars){const [x,y]=proj(...v);c.strokeStyle='#427067';c.lineWidth=2;c.fillStyle=name===active?'#f6a859':'#daebe2';
+ c.beginPath();c.arc(x,y,10,0,Math.PI*2);c.fill();c.stroke();c.font='bold 14px system-ui';c.fillStyle='#153d36';c.textAlign='center';c.fillText(name,x,y-17)}}
+ else{const radial=bars.map(([,v])=>Math.hypot(v[0],v[1]));
+ const A=proj(Math.min(...radial)-12,0,zbar),B=proj(Math.max(...radial)+12,0,zbar);line(c,A,B,'#b26536',5);
+ c.fillStyle='#7a492e';c.font='14px system-ui';c.textAlign='right';c.fillText('Bar tops',B[0],B[1]+24)}
+ const colors=['#8ca09d','#33564f','#5d786f','#ad652b'];
+ for(let i=0;i<pts.length-1;i++)line(c,joint(pts[i]),joint(pts[i+1]),colors[i],i===3?4:9);
+ for(const v of pts.slice(0,-1)){const [x,y]=joint(v);dot(c,x,y,5,'#304b45');dot(c,x,y,2,'#e9eee7')}
+ const [x,y]=joint(pts[4]);dot(c,x,y,Math.max(5,a.head_radius_mm*k),'#d67831');
+}
+function tone(name){const hz=data.frequencies[name];if(!audio||!hz)return;
+ const osc=audio.createOscillator(),amp=audio.createGain(),now=audio.currentTime;
+ osc.frequency.value=hz;osc.type='sine';amp.gain.setValueAtTime(.0001,now);amp.gain.exponentialRampToValueAtTime(.18,now+.006);
+ amp.gain.exponentialRampToValueAtTime(.0001,now+.24);osc.connect(amp).connect(audio.destination);osc.start(now);osc.stop(now+.25);lastTone=osc;}
+function draw(){const q=degrees(time),pts=chain(q),cue=p.cues.filter(c=>c.impact_ms<=time).at(-1);
+ const active=cue&&time-cue.impact_ms<220?cue.note:null;paint('top',pts,active);paint('side',pts,active);
+ el('note').textContent=cue?'Last note '+cue.note:'At park / approaching';el('angles').textContent='Joints '+q.map(v=>v.toFixed(1)+'°').join(' / ');
+ el('time').textContent=(time/1000).toFixed(1)+' / '+(total/1000).toFixed(1)+' s';el('seek').value=time;}
+function frame(ts){if(!playing)return;time=clamp(ts-origin,0,total);
+ if(el('sound').checked&&!p.hover_only){for(const c of p.cues)if(c.impact_ms>previous&&c.impact_ms<=time)tone(c.note)}
+ previous=time;draw();if(time>=total){pause();return}requestAnimationFrame(frame)}
+function pause(){playing=false;el('play').textContent='Play';}
+el('play').onclick=async()=>{if(playing){pause();return}if(time>=total)time=0;if(el('sound').checked){audio=audio||new AudioContext();await audio.resume()}
+ playing=true;previous=time;origin=performance.now()-time;el('play').textContent='Pause';requestAnimationFrame(frame)};
+el('sound').onchange=async()=>{if(el('sound').checked){audio=audio||new AudioContext();await audio.resume()}};
+el('reset').onclick=()=>{pause();time=0;draw()};el('seek').oninput=()=>{time=Number(el('seek').value);origin=performance.now()-time;previous=time;draw()};draw();
+</script></body></html>
