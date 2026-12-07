@@ -37,7 +37,7 @@ python -m xylo tap --rig bench/rig.json --note $note --xy $xmm $ymm --count 1 --
 | --- | --- |
 | Team of 2–4 and approved topic | Team and topic confirmed. Enter presenting names on the title slide. |
 | Robot uses 3 or more DOF | Assembled arm reported. Show base yaw, shoulder pitch and elbow pitch; show the measured run's commanded joint table alongside the arm. |
-| Programmed task | Code, score, camera example and a full simulation supplied. Record the physical scale or melody and its demonstrated speed. |
+| Programmed task | The team rehearsed the scale and five melodies on the physical robot in both orientations. The operator confirmed both complete sets sounded clean. [Set list, timings, and rehearsal results](PRESENTATION.md) |
 | 3D design on Thingiverse | Upload the as-built base, cap, editable source and image from `cad/`. Paste the actual public listing URL here: __________________. |
 | Code on GitHub | [ryanjh16/xylophone-robot](https://github.com/ryanjh16/xylophone-robot) contains the course code, firmware, and rehearsal guide. |
 | Team video | Team handles the YouTube submission. The assignment caps it at five minutes. Paste the team's link here: __________________. |

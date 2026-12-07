@@ -11,11 +11,11 @@ The default program opens with the scale up and down and *Hot Cross Buns*, then 
 | 5 | Mary Had a Little Lamb | 26 | 39 s | 38 s |
 | 6 | Amazing Grace | 32 | 57 s | 57 s |
 
-The six pieces take about 3 minutes 45 seconds of playing time. Allow extra time for the scan, transfers to the controller, and positioning between pieces. Each strike uses the calibrated downstroke and immediate rebound for that bar.
+The six pieces take about 3 minutes 50 seconds of playing time in the original orientation and about 3 minutes 45 seconds when flipped. Allow extra time for the scan, transfers to the controller, and positioning between pieces. Each strike uses the calibrated downstroke and immediate rebound for that bar.
 
 ## Physical rehearsal on December 7, 2026
 
-The operator confirmed that the scale and all five melodies rang cleanly with the instrument flipped. In the original orientation the camera recognized the row, but the first calibration missed. Testing one bar at a time established eight ringing strikes. Light red needed a deeper downstroke and dark red needed more reach to clear the white rail. The player allows extra travel time on the longer moves. [Original strike positions](examples/physical/presentation-original/notes.json)
+The operator confirmed the complete set in both orientations. Each run included 162 planned strikes across the up-and-down scale and five melodies. On the final original-orientation run, all eight bars rang going up and back and all six pieces sounded clean at playing speed. In the original orientation the camera recognized the row, but the first calibration missed. Testing one bar at a time established eight ringing strikes. Light red needed a deeper downstroke and dark red needed more reach to clear the white rail. The player allows extra travel time on the longer moves. [Original strike positions](examples/physical/presentation-original/notes.json)
 
 ## Run a rehearsal
 
