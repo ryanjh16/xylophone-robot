@@ -49,7 +49,7 @@ def piece(notes, index):
         return plan_song(notes, title, slug + ".csv", tempo)
     score = score_for(("SCALE", "SONG")[index])
     tempo = (48, 60)[index]
-    frames = make_performance(notes, score, tempo)
+    frames = make_performance(notes, score, tempo, fit_travel=True)
     return dict(title=PROGRAM[index], score=score, target_bpm=tempo, frames=frames,
                 duration_ms=sum(f[0] for f in frames))
 

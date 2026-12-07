@@ -6,16 +6,16 @@ The default program opens with the scale up and down and *Hot Cross Buns*, then 
 |---|---|---:|---:|---:|
 | 1 | Scale up and down | 15 | 19 s | 19 s |
 | 2 | Hot Cross Buns | 17 | 32 s | 32 s |
-| 3 | Ode to Joy (opening theme) | 30 | 30 s | 30 s |
-| 4 | Twinkle, Twinkle, Little Star | 42 | 50 s | 50 s |
-| 5 | Mary Had a Little Lamb | 26 | 38 s | 38 s |
-| 6 | Amazing Grace | 32 | 56 s | 57 s |
+| 3 | Ode to Joy (opening theme) | 30 | 32 s | 30 s |
+| 4 | Twinkle, Twinkle, Little Star | 42 | 51 s | 50 s |
+| 5 | Mary Had a Little Lamb | 26 | 39 s | 38 s |
+| 6 | Amazing Grace | 32 | 57 s | 57 s |
 
 The six pieces take about 3 minutes 45 seconds of playing time. Allow extra time for the scan, transfers to the controller, and positioning between pieces. Each strike uses the calibrated downstroke and immediate rebound for that bar.
 
 ## Physical rehearsal on December 7, 2026
 
-The operator confirmed that the scale and all five melodies rang cleanly with the instrument flipped. The camera also identified the original orientation correctly, but the strikes missed and the operator stopped playback during *Hot Cross Buns*. Use the flipped orientation for the demonstrated set. The original strike positions need to be re-taught on the current setup.
+The operator confirmed that the scale and all five melodies rang cleanly with the instrument flipped. In the original orientation the camera recognized the row, but the first calibration missed. Testing one bar at a time established eight ringing strikes. Light red needed a deeper downstroke and dark red needed more reach to clear the white rail. The player allows extra travel time on the longer moves. [Original strike positions](examples/physical/presentation-original/notes.json)
 
 ## Run a rehearsal
 
