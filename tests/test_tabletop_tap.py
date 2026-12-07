@@ -12,6 +12,12 @@ from xylo.rig import Rig, read_json
 
 
 class TabletopTapTests(unittest.TestCase):
+    def setUp(self):
+        fixtures = Path(__file__).resolve().parent / "fixtures"
+        override = patch.object(first_tap, "ROOT", fixtures)
+        override.start()
+        self.addCleanup(override.stop)
+
     def replay(self, commands):
         with (
             tempfile.TemporaryDirectory() as folder,

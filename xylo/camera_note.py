@@ -19,6 +19,8 @@ from .vision import load_image, write_image
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = ROOT / "bench" / "light-blue-contact.png"
+if not REFERENCE.exists():
+    REFERENCE = ROOT / "examples" / "physical" / "light-blue" / "contact.png"
 SAVED_NOTE = ROOT / "examples" / "physical" / "light-blue" / "note.json"
 BLUE_PAIR = ROOT / "examples" / "physical" / "blue-pair"
 # Last acknowledged powered pose the team described as clear of the bars.

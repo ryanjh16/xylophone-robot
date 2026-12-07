@@ -13,6 +13,10 @@ The default program opens with the scale up and down and *Hot Cross Buns*, then 
 
 The six pieces take about 3 minutes 45 seconds of playing time. Allow extra time for the scan, transfers to the controller, and positioning between pieces. Each strike uses the calibrated downstroke and immediate rebound for that bar.
 
+## Physical rehearsal on December 7, 2026
+
+The operator confirmed that the scale and all five melodies rang cleanly with the instrument flipped. The camera also identified the original orientation correctly, but the strikes missed and the operator stopped playback during *Hot Cross Buns*. Use the flipped orientation for the demonstrated set. The original strike positions need to be re-taught on the current setup.
+
 ## Run a rehearsal
 
 1. Place the instrument in its marked footprint in either orientation. Keep the camera on the elbow and the bracket secured.
